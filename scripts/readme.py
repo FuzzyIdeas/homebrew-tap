@@ -48,9 +48,9 @@ def main() -> None:
     apps = [casks[t] for t in tokens]
 
     out = [
-        "# The Low Tech Guys Homebrew tap",
+        "# The low-tech guys Homebrew tap",
         "",
-        "Homebrew casks for every app made by [The Low Tech Guys](https://lowtechguys.com). "
+        "Homebrew casks for every app made by [The low-tech guys](https://lowtechguys.com). "
         "The casks are updated every hour from each app's update feed.",
         "",
         "<table>",
