@@ -2,7 +2,8 @@
 """Bring every cask in Casks/ up to the newest stable release.
 
 For each cask, the source of truth is its livecheck block:
-  - strategy :sparkle      -> the first appcast item without a sparkle:channel
+  - strategy :sparkle      -> the first appcast item, skipping items with a
+                              sparkle:channel when the livecheck block does
   - strategy :github_latest -> the latest GitHub release of the repo in `url`
 
 When the version differs, the DMG is downloaded, checked against the size in
@@ -59,10 +60,10 @@ def field(item: ET.Element, enclosure: ET.Element | None, name: str) -> str | No
     return None
 
 
-def latest_sparkle(appcast_url: str) -> dict:
+def latest_sparkle(appcast_url: str, stable_only: bool) -> dict:
     root = ET.fromstring(fetch(appcast_url))
     for item in root.iter("item"):
-        if item.find(SPARKLE + "channel") is not None:
+        if stable_only and item.find(SPARKLE + "channel") is not None:
             continue
         enc = item.find("enclosure")
         if enc is None:
@@ -74,7 +75,7 @@ def latest_sparkle(appcast_url: str) -> dict:
             "length": int(enc.get("length") or 0),
             "min_os": field(item, enc, "minimumSystemVersion"),
         }
-    raise RuntimeError(f"no stable item in {appcast_url}")
+    raise RuntimeError(f"no usable item in {appcast_url}")
 
 
 def latest_github(repo_url: str) -> dict:
@@ -99,7 +100,9 @@ def bump(path: Path, dry_run: bool) -> str:
     block = livecheck[1]
     if "strategy :sparkle" in block:
         appcast = re.search(r'url "([^"]+)"', block)[1]
-        latest = latest_sparkle(appcast)
+        # A cask whose livecheck keeps only items without a channel follows
+        # stable releases; any other cask takes the newest item, beta or not.
+        latest = latest_sparkle(appcast, stable_only="channel.nil?" in block)
     elif "strategy :github_latest" in block:
         latest = latest_github(url_template)
     else:

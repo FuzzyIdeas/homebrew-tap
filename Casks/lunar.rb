@@ -1,6 +1,6 @@
 cask "lunar" do
-  version "6.11.3"
-  sha256 "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686"
+  version "7.0.0b42"
+  sha256 "3229bcf3661c93188570544fdf92d36d64704b674e053ab1d29c9bf392687085"
 
   url "https://files.lunar.fyi/releases/Lunar-#{version}.dmg"
   name "Lunar"
@@ -8,16 +8,15 @@ cask "lunar" do
   homepage "https://lunar.fyi/"
 
   livecheck do
-    url "https://files.lunar.fyi/appcast2.xml"
-    strategy :sparkle do |items|
-      items.find { |item| item.channel.nil? }&.short_version
-    end
+    url "https://files.lunar.fyi/appcast.xml"
+    strategy :sparkle, &:short_version
   end
 
   auto_updates true
-  depends_on macos: :monterey
+  depends_on macos: :sonoma
 
   app "Lunar.app"
+  binary "#{appdir}/Lunar.app/Contents/Helpers/lunarCLI", target: "lunar"
 
   uninstall quit: "fyi.lunar.Lunar"
 
