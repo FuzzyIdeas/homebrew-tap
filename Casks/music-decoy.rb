@@ -16,7 +16,14 @@ cask "music-decoy" do
 
   app "Music Decoy.app"
 
-  # The app's bundle ID is com.apple.Music, so neither `uninstall quit:` nor a
-  # preferences path built from it may be used: both would hit Apple Music.
+  # The app has no window or menu to quit it from, so the uninstall stops it.
+  # Its bundle ID is com.apple.Music, which rules out `uninstall quit:` (that
+  # would quit Apple Music too), so the process is stopped by its own name.
+  uninstall script: {
+    executable:   "/usr/bin/pkill",
+    args:         ["-x", "Music Decoy"],
+    must_succeed: false,
+  }
+
   zap trash: "~/Library/Preferences/com.lowtechguys.MusicDecoy.plist"
 end
