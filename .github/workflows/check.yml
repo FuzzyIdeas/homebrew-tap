@@ -24,4 +24,6 @@ jobs:
       # A token like `cling` also names a homebrew/core formula. That only
       # matters for the official cask repo, so the check is skipped here.
       - name: Audit
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: brew audit --cask --strict --online --except=token_conflicts --tap fuzzyideas/tap
