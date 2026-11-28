@@ -27,7 +27,6 @@ cask "limba" do
     "~/Library/Application Support/com.lowtechguys.Limba",
     "~/Library/Application Support/Limba",
     "~/Library/Caches/com.lowtechguys.Limba",
-    "~/Library/Caches/Limba",
     "~/Library/HTTPStorages/com.lowtechguys.Limba",
     "~/Library/HTTPStorages/com.lowtechguys.Limba.binarycookies",
     "~/Library/Preferences/com.lowtechguys.Limba.plist",

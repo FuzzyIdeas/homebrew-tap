@@ -26,10 +26,9 @@ cask "muskey" do
     "~/.local/bin/muskey",
     "~/Library/Application Support/Muskey",
     "~/Library/Caches/com.lowtechguys.Muskey",
-    "~/Library/Caches/Muskey",
+    "~/Library/Caches/SentryCrash/Muskey",
     "~/Library/HTTPStorages/com.lowtechguys.Muskey",
     "~/Library/HTTPStorages/com.lowtechguys.Muskey.binarycookies",
-    "~/Library/Logs/Muskey.log*",
     "~/Library/Preferences/com.lowtechguys.Muskey.plist",
     "~/Library/WebKit/com.lowtechguys.Muskey",
   ]

@@ -22,10 +22,11 @@ cask "studioicc" do
   uninstall quit: "com.lowtechguys.StudioICC"
 
   zap trash: [
-    "~/Library/Application Scripts/com.lowtechguys.StudioICC",
     "~/Library/Application Support/StudioICC",
+    "~/Library/Caches/com.lowtechguys.StudioICC",
     "~/Library/HTTPStorages/com.lowtechguys.StudioICC",
     "~/Library/HTTPStorages/com.lowtechguys.StudioICC.binarycookies",
+    "~/Library/Logs/StudioICC",
     "~/Library/Preferences/com.lowtechguys.StudioICC.plist",
     "~/Library/WebKit/com.lowtechguys.StudioICC",
   ]

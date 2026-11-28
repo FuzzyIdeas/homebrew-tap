@@ -25,7 +25,9 @@ cask "crank" do
   zap trash: [
     "~/.local/bin/crank",
     "~/Library/Application Support/Crank",
+    "~/Library/Application Support/Limba/com.lowtechguys.Crank",
     "~/Library/Caches/com.lowtechguys.Crank",
+    "~/Library/Caches/SentryCrash/Crank",
     "~/Library/HTTPStorages/com.lowtechguys.Crank",
     "~/Library/HTTPStorages/com.lowtechguys.Crank.binarycookies",
     "~/Library/Logs/Crank",

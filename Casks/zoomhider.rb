@@ -22,9 +22,9 @@ cask "zoomhider" do
   uninstall quit: "com.lowtechguys.ZoomHider"
 
   zap trash: [
-    "~/Library/Application Scripts/com.lowtechguys.ZoomHider-LaunchAtLoginHelper",
-    "~/Library/Application Support/ZoomHider",
-    "~/Library/Containers/com.lowtechguys.ZoomHider-LaunchAtLoginHelper",
+    "~/Library/Caches/com.lowtechguys.ZoomHider",
+    "~/Library/HTTPStorages/com.lowtechguys.ZoomHider",
+    "~/Library/HTTPStorages/com.lowtechguys.ZoomHider.binarycookies",
     "~/Library/Preferences/com.lowtechguys.ZoomHider.plist",
     "~/Library/WebKit/com.lowtechguys.ZoomHider",
   ]

@@ -23,10 +23,13 @@ cask "startupfolder" do
             quit:      "com.lowtechguys.StartupFolder"
 
   zap trash: [
-    "~/Library/Caches/com.lowtechguys.StartupFolder",
-    "~/Library/HTTPStorages/com.lowtechguys.StartupFolder",
-    "~/Library/HTTPStorages/com.lowtechguys.StartupFolder.binarycookies",
-    "~/Library/Preferences/com.lowtechguys.StartupFolder.plist",
-    "~/Library/WebKit/com.lowtechguys.StartupFolder",
-  ]
+        "~/Library/Caches/com.lowtechguys.StartupFolder",
+        "~/Library/Caches/startup-folder-favicons",
+        "~/Library/HTTPStorages/com.lowtechguys.StartupFolder",
+        "~/Library/HTTPStorages/com.lowtechguys.StartupFolder.binarycookies",
+        "~/Library/Preferences/com.lowtechguys.StartupFolder.plist",
+        "~/Library/Saved Application State/com.lowtechguys.StartupFolder.savedState",
+        "~/Library/WebKit/com.lowtechguys.StartupFolder",
+      ],
+      rmdir: "~/Startup"
 end

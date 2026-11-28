@@ -23,7 +23,9 @@ cask "pipiri" do
 
   zap trash: [
     "~/Library/Application Support/com.lowtechguys.Pipiri",
+    "~/Library/Application Support/Limba/com.lowtechguys.Pipiri",
     "~/Library/Caches/com.lowtechguys.Pipiri",
+    "~/Library/Caches/SentryCrash/Pipiri",
     "~/Library/HTTPStorages/com.lowtechguys.Pipiri",
     "~/Library/HTTPStorages/com.lowtechguys.Pipiri.binarycookies",
     "~/Library/Logs/Pipiri",

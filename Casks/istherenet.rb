@@ -22,10 +22,14 @@ cask "istherenet" do
   uninstall quit: "com.lowtechguys.IsThereNet"
 
   zap trash: [
-    "~/.config/istherenet",
-    "~/Library/Application Scripts/com.lowtechguys.IsThereNet",
-    "~/Library/Containers/com.lowtechguys.IsThereNet",
-    "~/Library/Preferences/com.lowtechguys.IsThereNet.plist",
-    "~/Library/WebKit/com.lowtechguys.IsThereNet",
-  ]
+        "~/.config/istherenet",
+        "~/.logs/istherenet-shell-cmd.log",
+        "~/.logs/istherenet.log",
+        "~/Library/Caches/com.lowtechguys.IsThereNet",
+        "~/Library/HTTPStorages/com.lowtechguys.IsThereNet",
+        "~/Library/HTTPStorages/com.lowtechguys.IsThereNet.binarycookies",
+        "~/Library/Preferences/com.lowtechguys.IsThereNet.plist",
+        "~/Library/WebKit/com.lowtechguys.IsThereNet",
+      ],
+      rmdir: "~/.logs"
 end

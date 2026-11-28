@@ -24,9 +24,9 @@ cask "keylume" do
 
   zap trash: [
     "~/.local/bin/keylume",
-    "~/Library/Application Scripts/com.lowtechguys.Keylume",
+    "~/Library/Application Support/Limba/com.lowtechguys.Keylume",
     "~/Library/Caches/com.lowtechguys.Keylume",
-    "~/Library/Containers/com.lowtechguys.Keylume",
+    "~/Library/Caches/SentryCrash/Keylume",
     "~/Library/HTTPStorages/com.lowtechguys.Keylume",
     "~/Library/HTTPStorages/com.lowtechguys.Keylume.binarycookies",
     "~/Library/Logs/Keylume",
