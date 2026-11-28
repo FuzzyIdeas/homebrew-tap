@@ -129,15 +129,12 @@ def bump(path: Path, dry_run: bool) -> str:
     note = ""
     if latest["min_os"]:
         major = latest["min_os"].split(".")[0]
-        name = MACOS.get(major)
+        # Big Sur is the oldest macOS that Homebrew supports, so anything at or
+        # below it is the plain `depends_on :macos` that `brew style` asks for.
+        name = "big_sur" if major.isdigit() and int(major) <= 11 else MACOS.get(major)
         if name:
-            text, n = re.subn(
-                r"^  depends_on macos: :\w+$",
-                f"  depends_on macos: :{name}",
-                text,
-                count=1,
-                flags=re.M,
-            )
+            line = "  depends_on :macos" if name == "big_sur" else f"  depends_on macos: :{name}"
+            text = re.sub(r"^  depends_on (?:macos: :\w+|:macos)$", line, text, count=1, flags=re.M)
         else:
             note = f" (minimum macOS {latest['min_os']} has no Homebrew name yet, depends_on left as is)"
 
