@@ -16,6 +16,7 @@ jobs:
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/fuzzyideas"
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/fuzzyideas/homebrew-tap"
+          brew trust fuzzyideas/tap
 
       - name: Style
         run: brew style fuzzyideas/tap
