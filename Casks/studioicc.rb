@@ -1,6 +1,6 @@
 cask "studioicc" do
-  version "1.4"
-  sha256 "5a976823411192ce35293f6e48177b7c840b27f14e97c905b44d1623b88b19ad"
+  version "1.5"
+  sha256 "0556d57c0642f6ddcdb6c3c75f54dd956eeafb534575bee275de38d7362b976d"
 
   url "https://files.lowtechguys.com/releases/StudioICC-#{version}.dmg"
   name "StudioICC"

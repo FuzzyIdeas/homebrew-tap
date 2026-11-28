@@ -1,6 +1,6 @@
 cask "keylume" do
-  version "2.4.3"
-  sha256 "4e1743194a34aa95a2cb7f4201ca5796cb4a63ea96362642a82430f4775bb210"
+  version "2.4.4"
+  sha256 "aa1093822cbf22f2649a4b3a2ae1fb327471e75c1a54a18c342c91ddc305665e"
 
   url "https://files.lowtechguys.com/releases/Keylume-#{version}.dmg"
   name "Keylume"
