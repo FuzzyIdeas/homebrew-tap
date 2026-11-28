@@ -1,0 +1,26 @@
+name: Check casks
+
+on:
+  push:
+    paths: ["Casks/**", ".github/workflows/check.yml"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/fuzzyideas"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/fuzzyideas/homebrew-tap"
+
+      - name: Style
+        run: brew style fuzzyideas/tap
+
+      # A token like `cling` also names a homebrew/core formula. That only
+      # matters for the official cask repo, so the check is skipped here.
+      - name: Audit
+        run: brew audit --cask --strict --online --except=token_conflicts --tap fuzzyideas/tap

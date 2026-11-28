@@ -1,0 +1,47 @@
+name: Update casks
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  # Fired by a release script for an update within a minute:
+  #   gh api repos/FuzzyIdeas/homebrew-tap/dispatches -f event_type=release
+  repository_dispatch:
+    types: [release]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump versions from the appcasts and GitHub releases
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/bump.py
+
+      - name: Commit and push
+        if: steps.bump.outputs.bumped != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks
+          git commit -m "Update ${{ steps.bump.outputs.bumped }}"
+          git push
+
+      # GitHub turns off scheduled workflows after 60 days without a commit.
+      # Enabling the workflow again resets that timer.
+      - name: Keep the schedule running
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/bump.yml/enable"
