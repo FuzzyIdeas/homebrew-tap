@@ -1,6 +1,6 @@
 cask "crank" do
-  version "2.4.8"
-  sha256 "1419bde48edcbffd094d95c3ec2277fd6156b0ad27e11d1fca1072dc9185e08c"
+  version "2.4.9"
+  sha256 "969ee0eccba1e7b10f653b1c5409f8492e315f1462ceee2573356f32e0e72274"
 
   url "https://files.lowtechguys.com/releases/Crank-#{version}.dmg"
   name "Crank"
