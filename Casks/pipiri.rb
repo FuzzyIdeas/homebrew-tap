@@ -1,6 +1,6 @@
 cask "pipiri" do
-  version "2.3.6"
-  sha256 "d192e50ef85fbf3f8ca2d53de37ceb998f9b703aa3fca65ba33195378394ba9f"
+  version "2.3.7"
+  sha256 "fd398d6540b817ea12fa0aac624a2b4a95a8c716df07c86843d360d753077129"
 
   url "https://files.lowtechguys.com/releases/Pipiri-#{version}.dmg"
   name "Pipiri"
