@@ -1,6 +1,6 @@
 cask "muskey" do
-  version "2.3.0"
-  sha256 "484942bd8a8b643d8cc323833d78c53f66ba71330e899f430c73f88586c8019a"
+  version "2.4.0"
+  sha256 "7e61c29e5e4cee9f018266030c04497ef53964729b54b9fadf9d2dd4961ea4b6"
 
   url "https://files.lowtechguys.com/releases/Muskey-#{version}.dmg"
   name "Muskey"
