@@ -1,6 +1,6 @@
 cask "lunar" do
-  version "7.0.0b62"
-  sha256 "fda70deb4969f45b3355dbc69eff49fce0301e768463c781e1ec081d1e153c6b"
+  version "7.0.0b64"
+  sha256 "79c44b5c036e87d3e62f465cb498dde36c0f76910ae4b357c3f996bc809d767a"
 
   url "https://files.lunar.fyi/releases/Lunar-#{version}.dmg"
   name "Lunar"
